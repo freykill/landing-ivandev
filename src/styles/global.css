@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Fuentes self-hosted (paquetes @fontsource-variable, importados en Layout.astro) */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -26,14 +26,14 @@ const certs = [
   {
     title: "Fundamentos de Python 1",
     issuer: "Cisco Networking Academy",
-    year: "",
+    year: "2023",
     url: "",
     category: "CISCO",
   },
   {
     title: "NDG Linux Unhatched",
     issuer: "Cisco Networking Academy",
-    year: "",
+    year: "2020",
     url: "",
     category: "CISCO",
   },
@@ -46,6 +46,13 @@ const certs = [
   },
 
   // ── Udemy ──
+  {
+    title: "Arquitectura Limpia con ASP.NET Core",
+    issuer: "Udemy",
+    year: "2026",
+    url: "https://ude.my/UC-fe2c8164-d55c-450d-9683-61c993e9656a",
+    category: "UDEMY",
+  },
   {
     title: "Programación Backend en C# .NET",
     issuer: "Udemy",
@@ -100,7 +107,7 @@ const certs = [
   {
     title: "Python Dominio Medio – Avanzado",
     issuer: "Universidad Estatal de Milagro",
-    year: "",
+    year: "2026",
     url: "",
     category: "CURSOS",
   },
@@ -129,7 +136,7 @@ const categories = [...new Set(certs.map((c) => c.category))].map((name) => ({
 <section class="py-20" id="certs">
   <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
     <div class="flex flex-col items-start gap-3">
-      <p class="text-sm font-mono tracking-widest text-white/30">04 — CERTIFICACIONES</p>
+      <p class="text-sm font-mono tracking-widest text-white/50">04 — CERTIFICACIONES</p>
       <h2 class="text-4xl lg:text-5xl font-bold tracking-tight">
         Títulos y <span class="text-white/40">certificados</span>
       </h2>
@@ -140,17 +147,17 @@ const categories = [...new Set(certs.map((c) => c.category))].map((name) => ({
       <button
         data-cert-filter="all"
         data-active="true"
-        class="cert-tab cursor-pointer flex items-center gap-2 font-mono text-xs tracking-widest px-4 py-2 rounded-full border border-white/6 bg-[#161616] text-white/40 hover:border-white/15 transition-colors duration-200"
+        class="cert-tab cursor-pointer flex items-center gap-2 font-mono text-xs tracking-widest px-4 py-2 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/15 transition-colors duration-200"
       >
-        TODOS <span class="cert-count text-white/25">{certs.length}</span>
+        TODOS <span class="cert-count text-white/50">{certs.length}</span>
       </button>
       {categories.map((category) => (
         <button
           data-cert-filter={category.name}
           data-active="false"
-          class="cert-tab cursor-pointer flex items-center gap-2 font-mono text-xs tracking-widest px-4 py-2 rounded-full border border-white/6 bg-[#161616] text-white/40 hover:border-white/15 transition-colors duration-200"
+          class="cert-tab cursor-pointer flex items-center gap-2 font-mono text-xs tracking-widest px-4 py-2 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/15 transition-colors duration-200"
         >
-          {category.name} <span class="cert-count text-white/25">{category.count}</span>
+          {category.name} <span class="cert-count text-white/50">{category.count}</span>
         </button>
       ))}
     </div>
@@ -169,14 +176,14 @@ const categories = [...new Set(certs.map((c) => c.category))].map((name) => ({
 
           <div class="flex items-center gap-6 shrink-0">
             {item.year && (
-              <p class="font-mono text-sm tracking-widest text-white/25">{item.year}</p>
+              <p class="font-mono text-sm tracking-widest text-white/50">{item.year}</p>
             )}
             {item.url && (
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener"
-                class="flex items-center gap-2 font-mono text-xs tracking-widest text-white/40 hover:text-[#9f82ff] transition-colors duration-200"
+                class="flex items-center gap-2 font-mono text-xs tracking-widest text-white/55 hover:text-[#9f82ff] transition-colors duration-200"
               >
                 VER CREDENCIAL
                 <ExternalLink class="w-3.5 h-3.5" />
@@ -189,21 +196,21 @@ const categories = [...new Set(certs.map((c) => c.category))].map((name) => ({
 
     <!-- Paginación (solo visible si hay más de 3 items en el filtro activo) -->
     <div id="cert-pagination" class="flex items-center justify-between border-t border-white/6 pt-5" hidden>
-      <p class="font-mono text-xs tracking-widest text-white/25">
+      <p class="font-mono text-xs tracking-widest text-white/50">
         <span id="cert-page-current">1</span> / <span id="cert-page-total">1</span>
       </p>
       <div class="flex gap-2">
         <button
           id="cert-prev"
           aria-label="Página anterior"
-          class="cert-page-btn cursor-pointer flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/40 hover:border-white/15 hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-default disabled:hover:border-white/6 disabled:hover:text-white/40"
+          class="cert-page-btn cursor-pointer flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/15 hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-default disabled:hover:border-white/6 disabled:hover:text-white/55"
         >
           <ChevronLeft class="w-4 h-4" />
         </button>
         <button
           id="cert-next"
           aria-label="Página siguiente"
-          class="cert-page-btn cursor-pointer flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/40 hover:border-white/15 hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-default disabled:hover:border-white/6 disabled:hover:text-white/40"
+          class="cert-page-btn cursor-pointer flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/15 hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-default disabled:hover:border-white/6 disabled:hover:text-white/55"
         >
           <ChevronRight class="w-4 h-4" />
         </button>

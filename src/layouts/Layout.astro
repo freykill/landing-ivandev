@@ -1,6 +1,10 @@
 ---
-import '../pages/styles/global.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro'
+
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -22,7 +26,7 @@ import Analytics from '@vercel/analytics/astro'
     <meta name="description" content="Desarrollo soluciones completas desde la interfaz hasta el servidor. Código limpio, escalable y listo para producción." />
     <meta name="author" content="Ivan Diaz" />
     <meta name="robots" content="index, follow" />
-    <meta name="keywords" content="full-stack developer, angular, .net, nodejs, aws, typescript, docker, web development, portfolio" />
+    <meta name="keywords" content="full-stack developer, angular, react, .net, nodejs, aws, typescript, docker, web development, portfolio" />
     <link rel="canonical" href="https://landing-ivandev.vercel.app/" />
 
     <!-- Open Graph / Facebook -->
@@ -36,11 +40,11 @@ import Analytics from '@vercel/analytics/astro'
     <meta property="og:locale" content="es_EC" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://landing-ivandev.vercel.app/" />
-    <meta property="twitter:title" content="Ivan Diaz — Full-Stack Developer · Angular, .NET, Node, AWS" />
-    <meta property="twitter:description" content="Desarrollo soluciones completas desde la interfaz hasta el servidor. Código limpio, escalable y listo para producción." />
-    <meta property="twitter:image" content="https://landing-ivandev.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://landing-ivandev.vercel.app/" />
+    <meta name="twitter:title" content="Ivan Diaz — Full-Stack Developer · Angular, .NET, Node, AWS" />
+    <meta name="twitter:description" content="Desarrollo soluciones completas desde la interfaz hasta el servidor. Código limpio, escalable y listo para producción." />
+    <meta name="twitter:image" content="https://landing-ivandev.vercel.app/og-image.png" />
 
     <!-- Datos estructurados: perfil profesional para buscadores -->
     <script type="application/ld+json" is:inline>
@@ -56,13 +60,11 @@ import Analytics from '@vercel/analytics/astro'
           "https://github.com/freykill",
           "https://www.linkedin.com/in/ifabridiaz/"
         ],
-        "knowsAbout": ["Angular", ".NET", "Node.js", "TypeScript", "AWS", "Docker", "PostgreSQL"]
+        "knowsAbout": ["Angular", "React", ".NET", "Node.js", "TypeScript", "AWS", "Docker", "PostgreSQL"]
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="sitemap" href="/sitemap.xml" />
   </head>
   <body class="bg-[#121212] text-white font-sans antialiased ">
     <!-- Capas de fondo globales (detrás de todo, no capturan eventos) -->
@@ -74,7 +76,7 @@ import Analytics from '@vercel/analytics/astro'
     <slot />
     <footer class="border-t border-white/10 py-5">
       <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
-        <p>© 2026 Ivan Diaz — Full-Stack Developer</p>
+        <p>© {year} Ivan Diaz — Full-Stack Developer</p>
         <div class="flex gap-6">
           <a
             href="https://github.com/freykill"
@@ -156,10 +158,6 @@ import Analytics from '@vercel/analytics/astro'
 </html>
 
 <style is:global>
-  body {
-    font-family: 'Inter', sans-serif;
-  }
-
   /* Scroll suave para los anclas del navbar (solo si el usuario no pide menos movimiento) */
   @media (prefers-reduced-motion: no-preference) {
     html {

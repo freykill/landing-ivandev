@@ -39,13 +39,20 @@ const projects = [
     stack: "Next.js / Node / AWS / PostgreSQL",
     confidential: true,
   },
+  {
+    title: "Gestión de certificaciones",
+    description:
+      "Plataforma para el sector de ciberseguridad: administra y da seguimiento al cumplimiento de requisitos de las empresas que están en proceso de certificación, con acceso controlado por usuario.",
+    stack: "Angular / Node / AWS Lambda / AWS Cognito",
+    confidential: true,
+  },
 ];
 ---
 
 <section class="py-20" id="projects">
   <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
     <div class="flex flex-col items-start gap-3">
-      <p class="text-sm font-mono tracking-widest text-white/30">03 — PROYECTOS</p>
+      <p class="text-sm font-mono tracking-widest text-white/50">03 — PROYECTOS</p>
       <h2 class="text-4xl lg:text-5xl font-bold tracking-tight">
         Lo que he <span class="text-white/40">construido</span>
       </h2>
@@ -56,7 +63,7 @@ const projects = [
         <article class="flex flex-col gap-5 p-8 border border-white/6 hover:border-white/15 rounded-xl bg-[#161616] transition-colors duration-200">
           <div class="flex items-start justify-between gap-4">
             <div class="flex flex-col gap-2">
-              <p class="text-sm font-mono tracking-widest text-white/30">
+              <p class="text-sm font-mono tracking-widest text-white/50">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h3 class="text-2xl font-semibold tracking-tight">{project.title}</h3>
@@ -72,12 +79,12 @@ const projects = [
 
           <p class="text-white/50 leading-relaxed">{project.description}</p>
 
-          <p class="font-mono text-sm tracking-widest text-white/25 uppercase mt-auto">
+          <p class="font-mono text-sm tracking-widest text-white/50 uppercase mt-auto">
             {project.stack}
           </p>
 
           {project.confidential ? (
-            <p class="font-mono text-xs text-white/25 border-t border-white/6 pt-4">
+            <p class="font-mono text-xs text-white/50 border-t border-white/6 pt-4">
               Proyecto bajo acuerdo de confidencialidad
             </p>
           ) : (

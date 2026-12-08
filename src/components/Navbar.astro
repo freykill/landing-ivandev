@@ -1,5 +1,5 @@
 ---
-import { Github, Download } from "@lucide/astro";
+import { Github, Download, Menu, X } from "@lucide/astro";
 
 const links = [
   { href: "#about", label: "Sobre mí" },
@@ -21,7 +21,7 @@ const links = [
       {links.map((link) => (
         <a
           href={link.href}
-          class="font-mono text-xs tracking-widest uppercase text-white/40 hover:text-white transition-colors duration-200"
+          class="font-mono text-xs tracking-widest uppercase text-white/55 hover:text-white transition-colors duration-200"
         >
           {link.label}
         </a>
@@ -35,7 +35,7 @@ const links = [
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub de Ivan Diaz"
-        class="flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/40 hover:border-white/30 hover:text-white transition-colors duration-200"
+        class="flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/30 hover:text-white transition-colors duration-200"
       >
         <Github class="w-4 h-4" />
       </a>
@@ -47,6 +47,59 @@ const links = [
         <Download class="w-4 h-4" />
         CV
       </a>
+
+      <!-- Botón del menú: solo móvil -->
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-mobile"
+        class="md:hidden cursor-pointer flex items-center justify-center w-9 h-9 rounded-full border border-white/6 bg-[#161616] text-white/55 hover:border-white/30 hover:text-white transition-colors duration-200"
+      >
+        <Menu class="nav-icon-open w-4 h-4" />
+        <X class="nav-icon-close w-4 h-4" />
+      </button>
     </div>
   </nav>
+
+  <!-- Links de sección: panel desplegable en móvil -->
+  <div id="nav-mobile" class="md:hidden border-t border-white/6" hidden>
+    <div class="max-w-7xl mx-auto px-6 py-2 flex flex-col">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="py-3 font-mono text-xs tracking-widest uppercase text-white/55 hover:text-white transition-colors duration-200"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
 </header>
+
+<style>
+  .nav-icon-close { display: none; }
+  #nav-toggle[aria-expanded="true"] .nav-icon-open { display: none; }
+  #nav-toggle[aria-expanded="true"] .nav-icon-close { display: block; }
+</style>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const panel = document.getElementById("nav-mobile");
+
+  if (toggle && panel) {
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    };
+
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    // Al elegir una sección (o pulsar Escape) el menú se cierra
+    panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+</script>

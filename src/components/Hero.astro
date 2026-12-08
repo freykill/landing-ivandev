@@ -1,6 +1,6 @@
 ---
 import { ArrowRight, Mail } from "@lucide/astro";
-import LanyardGate from "./components/Lanyard/LanyardGate.jsx";
+import ArchDiagram from "./components/ArchDiagram.astro";
 
 // Logos del stack (Simple Icons, un solo path c/u — se pintan en gris con fill-current)
 const stack = [
@@ -27,19 +27,12 @@ const stack = [
 ];
 ---
 
-<section class="lg:h-screen h-auto relative overflow-hidden py-20 flex flex-col items-center justify-center">
+<section class="lg:min-h-screen h-auto relative overflow-hidden py-20 flex flex-col items-center justify-center">
 
-  <!-- Lanyard 3D: solo desktop (en móvil se oculta y no se monta el canvas) -->
-<div class="hidden lg:block lg:absolute lg:inset-0 lg:z-10">
-  <!-- position: [x, y, z] de la cámara — x más negativo = gafete más a la DERECHA,
-       y más negativo = gafete más arriba, z más chico = gafete más grande -->
-  <LanyardGate client:only="react" position={[-2.5, -0.5, 18]} />
-</div>
-
-  <div class="max-w-7xl w-full mx-auto px-6 grid grid-cols-2 items-center justify-center gap-15 relative z-20 pointer-events-none">
+  <div class="max-w-7xl w-full mx-auto px-6 grid grid-cols-2 items-center justify-center gap-15 relative z-20">
     
     
-    <div id="hero-copy" class="col-span-2 lg:col-span-1 flex flex-col justify-center gap-8 pointer-events-auto">
+    <div id="hero-copy" class="col-span-2 lg:col-span-1 flex flex-col justify-center gap-8">
       
         <!-- <div class="border-green-400/30 bg-green-500/10 mb-3 py-2 w-fit border px-3 rounded-full flex items-center gap-2 text-xs font-mono">
           <div class="relative flex items-center justify-center w-2 h-2">
@@ -63,8 +56,7 @@ const stack = [
           Desarrollo soluciones completas con
           <span class="text-white font-semibold">Angular, .NET, Node y AWS</span> —
           desde la interfaz hasta el servidor. Me enfoco en escribir código limpio,
-          escalable y listo para producción, entendiendo el problema antes de
-          escribir la primera línea.
+          escalable y listo para producción.
         </p>
 
         <!-- botonera -->
@@ -87,7 +79,7 @@ const stack = [
         </div>
 
         <!-- stack: logos en gris (Simple Icons, monocromáticos) separados por slash -->
-        <div class="flex items-center gap-4 text-white/25">
+        <div class="flex items-center gap-4 text-white/40">
           {stack.map((tech, i) => (
             <>
               {i > 0 && <span class="font-mono select-none">/</span>}
@@ -123,13 +115,18 @@ const stack = [
         </div> -->
     </div>
 
+    <!-- Diagrama de arquitectura animado con CSS (también se ve en móvil) -->
+    <div class="col-span-2 lg:col-span-1 flex justify-center">
+      <ArchDiagram />
+    </div>
+
   </div>
 
   <!-- indicador de scroll: solo desktop, centrado abajo, baja a la siguiente sección -->
   <a
     href="#about"
     aria-label="Desliza para ver más"
-    class="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-3 cursor-pointer text-white/30 hover:text-[#9f82ff] transition-colors duration-200 group"
+    class="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-3 cursor-pointer text-white/50 hover:text-[#9f82ff] transition-colors duration-200 group"
   >
     <span class="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">
       <span class="w-1 h-2 rounded-full bg-current animate-scroll-wheel"></span>

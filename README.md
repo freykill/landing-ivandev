@@ -7,14 +7,12 @@
 
 ### Portfolio personal · Full-Stack Developer
 
-Landing de una sola página construida con Astro, React y Three.js, con una tarjeta 3D interactiva de física real.
+Landing de una sola página construida con Astro y Tailwind, con un diagrama de arquitectura animado solo con CSS.
 Producción: **[landing-ivandev.vercel.app](https://landing-ivandev.vercel.app/)**
 
 ![Astro](https://img.shields.io/badge/Astro-161616?style=flat-square&logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-161616?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-161616?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-161616?style=flat-square&logo=tailwindcss&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-161616?style=flat-square&logo=threedotjs&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-161616?style=flat-square&logo=greensock&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-161616?style=flat-square&logo=vercel&logoColor=white)
 
@@ -30,26 +28,24 @@ Producción: **[landing-ivandev.vercel.app](https://landing-ivandev.vercel.app/)
 
 ## Sobre el proyecto
 
-Portfolio personal de Ivan Diaz. Es un sitio estático de una sola ruta: Astro genera el HTML e hidrata solo las islas que necesitan interactividad (la tarjeta 3D). El resto llega como HTML plano, sin JavaScript de framework. El objetivo es una página rápida, con SEO cuidado y una pieza interactiva que muestre trabajo real.
+Portfolio personal de Ivan Diaz. Es un sitio estático de una sola ruta: Astro genera el HTML plano, sin JavaScript de framework; solo se envían scripts pequeños para las animaciones on-scroll, el menú móvil y el filtro de certificados. El objetivo es una página rápida, con SEO cuidado y una ilustración propia en el hero.
 
 ## Características
 
-- **Tarjeta 3D interactiva** — Un lanyard renderizado con React Three Fiber y física real (Rapier). Se puede arrastrar y responde a la gravedad. Solo se monta en desktop.
+- **Diagrama de arquitectura** — Ilustración del hero en SVG: el stack como un sistema (frontend, APIs, datos, nube y CI/CD) con paquetes de datos viajando entre nodos. Todas las animaciones son CSS; cero JavaScript.
 - **Animaciones on-scroll** — Reveal de cada sección con GSAP + ScrollTrigger. Respeta `prefers-reduced-motion`.
 - **Fondo con spotlight** — Grid de puntos estilo blueprint que se revela en morado alrededor del cursor, con una máscara radial.
 - **SEO y social** — Meta tags, Open Graph, Twitter Card y datos estructurados JSON-LD (`Person`).
-- **Islas de Astro** — Cero JavaScript por defecto; React se hidrata solo donde hace falta.
-- **Responsive** — Layout adaptado a móvil; el canvas 3D no se carga en pantallas pequeñas.
+- **Fuentes self-hosted** — Inter y JetBrains Mono vía Fontsource, sin peticiones a Google Fonts.
+- **Responsive** — Layout adaptado a móvil, con menú desplegable en el navbar.
 
 ## Stack
 
 | Capa        | Tecnologías                                          |
 | ----------- | ---------------------------------------------------- |
 | Framework   | Astro 5                                              |
-| UI          | React 19                                             |
 | Lenguaje    | TypeScript                                           |
 | Estilos     | Tailwind CSS 4                                        |
-| 3D          | Three.js · React Three Fiber · Drei · Rapier         |
 | Animación   | GSAP + ScrollTrigger                                 |
 | Iconos      | Lucide · Simple Icons                                |
 | Analytics   | Vercel Analytics                                     |
@@ -81,17 +77,16 @@ El sitio queda en `http://localhost:4321`.
 
 ```text
 landing-ivandev/
-├── public/                  # assets servidos tal cual (favicon, logos, CV, og-image)
-│   └── lanyard/             # modelo .glb y texturas de la tarjeta 3D
+├── public/                  # assets servidos tal cual (favicon, logos, CV, og-image, robots, sitemap)
 ├── src/
 │   ├── components/          # secciones: Hero, About, TechStack, Projects, CTA…
-│   │   └── components/      # piezas internas: Lanyard (R3F), terminal, tarjeta
+│   │   └── components/      # piezas internas: ArchDiagram (diagrama del hero), navegador
 │   ├── layouts/
 │   │   └── Layout.astro     # <head>, SEO, fondo global y footer
-│   └── pages/
-│       ├── index.astro      # ruta única
-│       └── styles/          # CSS global
-├── astro.config.mjs         # integraciones: React + Tailwind
+│   ├── pages/
+│   │   └── index.astro      # ruta única
+│   └── styles/              # CSS global (Tailwind + fuentes)
+├── astro.config.mjs         # site + Tailwind
 ├── tsconfig.json
 └── package.json
 ```

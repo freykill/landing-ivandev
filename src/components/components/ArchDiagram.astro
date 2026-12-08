@@ -1,0 +1,213 @@
+---
+// Diagrama de arquitectura del hero: el stack como un sistema real.
+// Es un único SVG (escala solo en móvil) animado con CSS — cero JS.
+// Los "paquetes" que viajan por las líneas son un guion corto de
+// stroke-dasharray desplazándose sobre cada conexión.
+
+const W = 180; // ancho de los nodos
+const H = 64;
+
+const nodes = [
+  { x: 140, y: 14, label: "FRONTEND", title: "Angular · React", sub: "TypeScript · Tailwind", browser: true },
+  { x: 36, y: 150, label: "API", title: ".NET 8", sub: "C# · REST · JWT" },
+  { x: 244, y: 150, label: "API", title: "Node · NestJS", sub: "TypeScript · REST" },
+  { x: 36, y: 272, label: "DATOS", title: "PostgreSQL", sub: "SQL Server · Prisma" },
+  { x: 244, y: 272, label: "ASÍNCRONO", title: "AWS Lambda", sub: "SQS · S3 · Cognito" },
+];
+
+// Conexiones: `d` es el trazado, `dur`/`delay` el ritmo de su paquete
+const links = [
+  { d: "M230 78 C230 122 126 106 126 150", dur: 2.6, delay: 0 },
+  { d: "M230 78 C230 122 334 106 334 150", dur: 2.6, delay: -1.3 },
+  { d: "M96 214 V272", dur: 1.8, delay: -0.4 },
+  { d: "M300 214 C300 246 160 240 160 272", dur: 2.4, delay: -1.1 },
+  { d: "M364 214 V272", dur: 1.8, delay: -0.9 },
+];
+---
+
+<svg
+  class="arch"
+  viewBox="0 0 460 448"
+  role="img"
+  aria-label="Diagrama de arquitectura: un frontend en Angular y React consume APIs en .NET y Node, que usan PostgreSQL y AWS Lambda dentro de la nube de AWS y Azure, desplegado con CI/CD mediante GitHub Actions y Docker"
+>
+  <defs>
+    <radialGradient id="arch-glow">
+      <stop offset="0" stop-color="#7c5cfc" stop-opacity="0.22"></stop>
+      <stop offset="1" stop-color="#7c5cfc" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <g aria-hidden="true">
+    <ellipse cx="230" cy="240" rx="228" ry="200" fill="url(#arch-glow)"></ellipse>
+
+    <!-- Límite de la nube -->
+    <g class="fade" style="--i:1">
+      <rect class="cloud" x="14" y="118" width="432" height="244" rx="16"></rect>
+      <rect x="30" y="111" width="142" height="14" fill="#121212"></rect>
+      <text class="t-label" x="38" y="122">CLOUD — AWS · AZURE</text>
+    </g>
+
+    <!-- Conexiones y paquetes de datos -->
+    <g class="fade" style="--i:3">
+      {links.map((link) => (
+        <>
+          <path class="wire" d={link.d} />
+          <path
+            class="packet"
+            d={link.d}
+            pathLength="100"
+            style={`animation-duration:${link.dur}s;animation-delay:${link.delay}s`}
+          />
+        </>
+      ))}
+      <!-- Deploy: del pipeline hacia la nube -->
+      <path class="wire" d="M230 392 V362"></path>
+      <path class="packet deploy" d="M230 392 V362" pathLength="100"></path>
+    </g>
+
+    <!-- Nodos -->
+    {nodes.map((n, i) => (
+      <g class="node fade" style={`--i:${i === 0 ? 0 : 2}`}>
+        <rect class="box" x={n.x} y={n.y} width={W} height={H} rx="10" />
+        <text class="t-label" x={n.x + 16} y={n.y + 20}>{n.label}</text>
+        <text class="t-title" x={n.x + 16} y={n.y + 39}>{n.title}</text>
+        <text class="t-sub" x={n.x + 16} y={n.y + 54}>{n.sub}</text>
+        {n.browser ? (
+          <g class="dots">
+            <circle cx={n.x + W - 38} cy={n.y + 16} r="2.5" />
+            <circle cx={n.x + W - 28} cy={n.y + 16} r="2.5" />
+            <circle cx={n.x + W - 18} cy={n.y + 16} r="2.5" />
+          </g>
+        ) : (
+          <circle class="led" cx={n.x + W - 18} cy={n.y + 16} r="3" style={`animation-delay:${-i * 0.7}s`} />
+        )}
+      </g>
+    ))}
+
+    <!-- Pipeline de CI/CD -->
+    <g class="node fade" style="--i:4">
+      <rect class="box" x="110" y="392" width="240" height="46" rx="10"></rect>
+      <text class="t-label" x="126" y="412">CI/CD</text>
+      <text class="t-sub t-sub-strong" x="126" y="427">GitHub Actions · Docker</text>
+      <g class="pipeline">
+        <circle cx="302" cy="415" r="3"></circle>
+        <circle cx="314" cy="415" r="3"></circle>
+        <circle cx="326" cy="415" r="3"></circle>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .arch {
+    --accent: #7c5cfc;
+    --green: #4ade80;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Entrada escalonada: frontend → nube → nodos → conexiones → pipeline */
+  .fade {
+    animation: fade-in 0.6s ease-out both;
+    animation-delay: calc(var(--i) * 140ms + 250ms);
+  }
+
+  /* ── Texto ── */
+  .t-label {
+    font: 600 9px var(--font-mono);
+    letter-spacing: 0.18em;
+    fill: rgba(255, 255, 255, 0.45);
+  }
+  .t-title {
+    font: 600 15px var(--font-sans);
+    fill: #fff;
+  }
+  .t-sub {
+    font: 400 10.5px var(--font-mono);
+    fill: rgba(255, 255, 255, 0.45);
+  }
+  .t-sub-strong {
+    fill: rgba(255, 255, 255, 0.8);
+  }
+
+  /* ── Nodos ── */
+  .box {
+    fill: #161616;
+    stroke: rgba(255, 255, 255, 0.09);
+    transition: stroke 0.2s;
+  }
+  .node:hover .box {
+    stroke: rgba(124, 92, 252, 0.7);
+  }
+  .cloud {
+    fill: rgba(255, 255, 255, 0.012);
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-dasharray: 5 6;
+  }
+  .dots circle {
+    fill: rgba(255, 255, 255, 0.18);
+  }
+  .led {
+    fill: var(--green);
+    filter: drop-shadow(0 0 3px var(--green));
+    animation: led 3.2s ease-in-out infinite;
+  }
+
+  /* ── Conexiones ── */
+  .wire {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1.5;
+  }
+  .packet {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 7 93;
+    filter: drop-shadow(0 0 4px var(--accent));
+    animation: travel 2.4s linear infinite;
+  }
+  .packet.deploy {
+    stroke: var(--green);
+    stroke-dasharray: 28 72;
+    filter: drop-shadow(0 0 4px var(--green));
+    animation-duration: 1.6s;
+  }
+
+  /* ── Pipeline: las tres etapas se encienden en cadena ── */
+  .pipeline circle {
+    fill: rgba(255, 255, 255, 0.15);
+    animation: stage 3.6s linear infinite;
+  }
+  .pipeline circle:nth-child(2) { animation-delay: 0.6s; }
+  .pipeline circle:nth-child(3) { animation-delay: 1.2s; }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes travel {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes led {
+    50% { opacity: 0.35; }
+  }
+  @keyframes stage {
+    0%, 10% { fill: rgba(255, 255, 255, 0.15); }
+    20%, 60% { fill: var(--green); }
+    75%, 100% { fill: rgba(255, 255, 255, 0.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch * {
+      animation: none !important;
+    }
+    .packet { display: none; }
+    .pipeline circle { fill: var(--green); }
+  }
+</style>
