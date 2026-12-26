@@ -1,22 +1,41 @@
 ---
 import { ExternalLink, Github, Lock } from "@lucide/astro";
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  stack: string;
+  demo?: string;
+  access?: string;
+  github?: string;
+  confidential?: boolean;
+}
+
+const projects: Project[] = [
   {
-    title: "E-commerce egeek",
+    title: "Fiz — Finanzas personales",
     description:
-      "Tienda online donde el cliente busca productos, arma su carrito y confirma el pedido por WhatsApp, sin necesidad de crear una cuenta. Una misma plataforma se adapta a varias tiendas: cada una con su propio nombre, logo y colores.",
-    stack: "Angular / NestJS / PostgreSQL / Cloudinary / Resend / VPS",
-    demo: "https://ecommerce-egeek.vercel.app/",
-    github: "https://github.com/freykill/ecommerce-egeek",
+      "App para saber en qué se va tu dinero: registras ingresos y gastos, los organizas por cuentas y categorías, y fijas presupuestos para ver cuánto te queda. Para quienes quieren ordenar su dinero sin hojas de cálculo.",
+    stack: "Angular / Node.js / PostgreSQL",
+    demo: "https://fiz-ng.vercel.app",
+    access: "Usuario: test@test.com · Clave: test12345",
+    github: "https://github.com/freykill/fiz-ng",
   },
   {
-    title: "Finance Application Platform",
+    title: "MonT — Maquinaria, bodega y gastos",
     description:
-      "App para gestionar finanzas personales — ingresos, gastos y balance en tiempo real. Auth con JWT + refresh token y deploy automatizado con GitHub Actions y Docker en servidor propio.",
-    stack: "Angular / Node / Postgres / Docker / TypeScript",
-    demo: "https://fiz-ng.vercel.app/auth/login",
-    github: "https://github.com/freykill/fiz-ng",
+      "Control de máquinas y repuestos en una operación minera: hoja de vida y costo por hora de cada máquina, bodega con kardex y vales de salida, y encargos al equipo. Avisa cuando un repuesto se cambia antes de cumplir su vida útil. Se instala en el celular como aplicación.",
+    stack: "Angular / .NET / PostgreSQL / PWA",
+    demo: "https://mont-ng-vert.vercel.app",
+    access: "En el inicio de sesión, toca Jefe, Encargado o Mecánico",
+  },
+  {
+    title: "Tienda Genesis — Ropa en línea",
+    description:
+      "Catálogo de ropa conectado al inventario de la tienda: el cliente busca, elige talla y color, y envía su pedido sin pagar en línea. La tienda lo recibe en su sistema de gestión, lo confirma y coordina el pago y la entrega.",
+    stack: "Angular / Tailwind CSS",
+    demo: "https://gen-shop-five.vercel.app",
+    access: "No necesita usuario",
   },
   {
     title: "Motor de reglas",
@@ -60,7 +79,7 @@ const projects = [
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {projects.map((project, i) => (
-        <article class="flex flex-col gap-5 p-8 border border-white/6 hover:border-white/15 rounded-xl bg-[#161616] transition-colors duration-200">
+        <article class="lg:last:odd:col-span-2 flex flex-col gap-5 p-8 border border-white/6 hover:border-white/15 rounded-xl bg-[#161616] transition-colors duration-200">
           <div class="flex items-start justify-between gap-4">
             <div class="flex flex-col gap-2">
               <p class="text-sm font-mono tracking-widest text-white/50">
@@ -89,6 +108,11 @@ const projects = [
             </p>
           ) : (
             <div class="flex flex-wrap gap-3 border-t border-white/6 pt-4">
+              {project.access && (
+                <p class="w-full font-mono text-xs text-white/50">
+                  Demo — {project.access}
+                </p>
+              )}
               <a
                 href={project.demo}
                 target="_blank"
@@ -98,15 +122,17 @@ const projects = [
                 <ExternalLink class="w-4" />
                 Ver proyecto
               </a>
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full lg:w-auto justify-center flex gap-2 cursor-pointer items-center bg-[#1d1d1d] hover:bg-[#7c5cfc] transition-colors duration-200 px-5 py-2.5 rounded-full font-semibold text-sm"
-              >
-                <Github class="w-4" />
-                GitHub
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full lg:w-auto justify-center flex gap-2 cursor-pointer items-center bg-[#1d1d1d] hover:bg-[#7c5cfc] transition-colors duration-200 px-5 py-2.5 rounded-full font-semibold text-sm"
+                >
+                  <Github class="w-4" />
+                  GitHub
+                </a>
+              )}
             </div>
           )}
         </article>
